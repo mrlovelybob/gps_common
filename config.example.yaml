@@ -1,0 +1,93 @@
+# 组件初始化统一配置模板（.yaml 格式）。
+# 复制为 config.yaml 后按需修改；业务自有配置（如 lbs、opendb）请嵌入 config.Base 扩展，见 docs/component.md。
+# 所有配置项均可通过环境变量覆盖：WithEnvPrefix("GPS") 时 log.level 对应 GPS_LOG_LEVEL。
+
+app:
+  name: gps-service
+  env: dev
+  author: ""
+
+log:
+  level: info                      # debug / info / warn / error
+  encoding: json                   # json / console
+  outputPaths:                     # 文件路径 / stdout / stderr
+    - logs/app.log
+    - stdout
+  errorOutputPaths:
+    - stderr
+  disableCaller: false
+  disableStack: false
+  maxAge: 30                       # 日志保留天数
+  maxSize: 50                      # 单文件最大 MB
+  maxBackups: 5
+  compress: true
+  metrics:                         # 指标日志独立输出
+    level: info
+    encoding: json
+    outputPaths:
+      - logs/metrics.log
+    maxAge: 7
+    maxSize: 50
+    maxBackups: 3
+    compress: true
+    reportIntervalMs: 600000
+
+mysql:
+  username: "app_user"
+  password: "<password>"
+  host: "127.0.0.1"
+  port: "3306"
+  dbName: "open"
+  dsnExt: "?charset=utf8mb4&parseTime=true&loc=Local"
+  maxOpenConns: 100
+  maxIdleConns: 25
+  connMaxLifetimeSeconds: 300
+
+# GPS 轨迹数据存储驱动: mysql / clickhouse / both(双写)
+storage:
+  driver: clickhouse
+
+clickhouse:
+  addrs:
+    - 127.0.0.1:9000
+  username: "app_user"
+  password: "<password>"
+  database: "gps_db"
+  table: "t_data_gps"
+  compression: lz4                 # none / lz4 / zstd / lz4hc
+  dialTimeoutMs: 5000
+  maxOpenConns: 8
+  maxIdleConns: 4
+  connMaxLifetimeSeconds: 300
+
+redis:
+  addrs:
+    - 127.0.0.1:6379
+  username: ""
+  password: "<password>"
+  dialTimeoutMs: 1000
+  readTimeoutMs: 1000
+  writeTimeoutMs: 1000
+  poolSize: 64
+
+kafka:
+  brokers:
+    - 127.0.0.1:9092
+  topics:
+    kafka_raw_topic:
+      topic: device_raw_data
+      groupId: device_raw_data-v1
+      minBytes: 1024
+      maxBytes: 10485760
+      maxWaitMs: 500
+      concurrency: 0               # 0 = 自动 NumCPU*4
+
+http:
+  timeoutSeconds: 5
+  retryCount: 2
+  retryWaitMinMs: 200
+  retryWaitMaxMs: 800
+
+batch:
+  batchSize: 200
+  flushIntervalMs: 200

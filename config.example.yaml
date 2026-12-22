@@ -72,7 +72,7 @@ kafka:
   brokers:
     - 127.0.0.1:9092
   topics:
-    kafka_raw_topic:
+    xxxxxxxxxxxxxxxxxxxxx:
       topic: xxxxxxxxxxxxxxx
       groupId: xxxxxxxxxxxxxxxxx
       minBytes: 1024

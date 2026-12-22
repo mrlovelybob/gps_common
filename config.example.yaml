@@ -2,7 +2,7 @@
 
 app:
   name: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-  env: xxxxxxxxxxxxxxxxxxxxx
+  env: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
   author: "mrlovelcbb"
 
 log:
@@ -35,7 +35,7 @@ mysql:
   password: "<password>"
   host: "127.0.0.1"
   port: "3306"
-  dbName: "open"
+  dbName: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
   dsnExt: "?charset=utf8mb4&parseTime=true&loc=Local"
   maxOpenConns: 100
   maxIdleConns: 25
@@ -49,7 +49,7 @@ clickhouse:
   addrs:
     - 127.0.0.1:9000
   username: "xxxxxxxxxxxxxxxxxxxx"
-  password: "<password>"
+  password: "password"
   database: "xxxxxxxxxxxxxxxxxxxx"
   table: "xxxxxxxxxxxxxxxxxxxxxxx"
   compression: none                 # none / lz4 / zstd / lz4hc
@@ -62,7 +62,7 @@ redis:
   addrs:
     - 127.0.0.1:6379
   username: ""
-  password: "<password>"
+  password: "password"
   dialTimeoutMs: 1000
   readTimeoutMs: 1000
   writeTimeoutMs: 1000

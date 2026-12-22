@@ -1,13 +1,5 @@
 // Package config 定义各业务项目共用的组件配置结构，并提供 yml/yaml 配置加载能力。
-//
-// 业务项目若存在自有配置（如 lbs、opendb），用嵌入方式扩展 Base：
-//
-//	type Config struct {
-//	    config.Base `mapstructure:",squash"`
-//	    LBS         LBSConfig `mapstructure:"lbs"`
-//	}
-//
-//	cfg, err := config.Load[Config]("config.yaml")
+
 package config
 
 import (
@@ -40,7 +32,7 @@ type Base struct {
 	Batch      BatchConfig      `mapstructure:"batch"`
 }
 
-// StorageConfig GPS 轨迹数据存储驱动选择: mysql / clickhouse / both(双写)
+// StorageConfig 数据存储驱动选择: mysql / clickhouse / both(双写)
 type StorageConfig struct {
 	Driver string `mapstructure:"driver"`
 }

@@ -1,11 +1,9 @@
 # 组件初始化统一配置模板（.yaml 格式）。
-# 复制为 config.yaml 后按需修改；业务自有配置（如 lbs、opendb）请嵌入 config.Base 扩展，见 docs/component.md。
-# 所有配置项均可通过环境变量覆盖：WithEnvPrefix("GPS") 时 log.level 对应 GPS_LOG_LEVEL。
 
 app:
-  name: gps-service
-  env: dev
-  author: ""
+  name: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  env: xxxxxxxxxxxxxxxxxxxxx
+  author: "mrlovelcbb"
 
 log:
   level: info                      # debug / info / warn / error
@@ -33,7 +31,7 @@ log:
     reportIntervalMs: 600000
 
 mysql:
-  username: "app_user"
+  username: "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
   password: "<password>"
   host: "127.0.0.1"
   port: "3306"
@@ -43,18 +41,18 @@ mysql:
   maxIdleConns: 25
   connMaxLifetimeSeconds: 300
 
-# GPS 轨迹数据存储驱动: mysql / clickhouse / both(双写)
+# 据存储驱动: mysql / clickhouse / both(双写)
 storage:
-  driver: clickhouse
+  driver: mysql
 
 clickhouse:
   addrs:
     - 127.0.0.1:9000
-  username: "app_user"
+  username: "xxxxxxxxxxxxxxxxxxxx"
   password: "<password>"
-  database: "gps_db"
-  table: "t_data_gps"
-  compression: lz4                 # none / lz4 / zstd / lz4hc
+  database: "xxxxxxxxxxxxxxxxxxxx"
+  table: "xxxxxxxxxxxxxxxxxxxxxxx"
+  compression: none                 # none / lz4 / zstd / lz4hc
   dialTimeoutMs: 5000
   maxOpenConns: 8
   maxIdleConns: 4
@@ -75,12 +73,12 @@ kafka:
     - 127.0.0.1:9092
   topics:
     kafka_raw_topic:
-      topic: device_raw_data
-      groupId: device_raw_data-v1
+      topic: xxxxxxxxxxxxxxx
+      groupId: xxxxxxxxxxxxxxxxx
       minBytes: 1024
       maxBytes: 10485760
       maxWaitMs: 500
-      concurrency: 0               # 0 = 自动 NumCPU*4
+      concurrency: 0
 
 http:
   timeoutSeconds: 5

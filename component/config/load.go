@@ -155,7 +155,7 @@ func normalizeAddrs(v *viper.Viper, key string) {
 
 // setDefaults 只覆盖 Base 内各组件字段的默认值；业务自有字段请用 WithDefaults 追加。
 func setDefaults(v *viper.Viper) {
-	v.SetDefault("app.name", "data_hall")
+	v.SetDefault("app.name", "mrlovelycbb")
 	v.SetDefault("app.env", "dev")
 
 	v.SetDefault("log.level", "info")
@@ -176,7 +176,7 @@ func setDefaults(v *viper.Viper) {
 	v.SetDefault("log.metrics.compress", true)
 	v.SetDefault("log.metrics.reportIntervalMs", 600000)
 
-	v.SetDefault("kafka.topics.kafka_raw_topic.groupId", "device_raw_data-v1")
+	v.SetDefault("kafka.topics.kafka_raw_topic.groupId", "mrlovelycbb-v1")
 	v.SetDefault("kafka.topics.kafka_raw_topic.minBytes", 1e3)
 	v.SetDefault("kafka.topics.kafka_raw_topic.maxBytes", 10e6)
 	v.SetDefault("kafka.topics.kafka_raw_topic.maxWaitMs", 500)
@@ -193,8 +193,8 @@ func setDefaults(v *viper.Viper) {
 
 	v.SetDefault("storage.driver", "mysql")
 
-	v.SetDefault("clickhouse.database", "gps_db")
-	v.SetDefault("clickhouse.table", "t_data_gps")
+	v.SetDefault("clickhouse.database", "mrlovelycbb")
+	v.SetDefault("clickhouse.table", "t_mrlovelycbb")
 	v.SetDefault("clickhouse.compression", "lz4")
 	v.SetDefault("clickhouse.dialTimeoutMs", 5000)
 	v.SetDefault("clickhouse.maxOpenConns", 8)
